@@ -4,6 +4,14 @@ date: 2024-01-01T00:00:00Z
 draft: false
 ---
 
+Co-founder, HeyAmos. Operator. Systems thinker.
+
+I work on the messy challenges that sit between growth, product, GTM, and scale.
+
+Over the last decade, I’ve worked across marketplaces, healthtech, fintech, rewards, and now AI search. My work has usually sat in the middle of ambiguity: new markets, new products, new revenue models, and teams figuring out what to prioritize next.
+
+I care deeply about adoption because a product only matters if it fits into how people actually work.
+
 ### What I’m Building
 I’m a co-founder of [HeyAmos](https://www.heyamos.com), a platform that helps you turn AI visibility into a growth channel.  
 We give marketing and go-to-market teams the analytics and insight to win in AI search, without spending years acquiring the skill first.
@@ -19,6 +27,8 @@ So they wait. The best person for the decision becomes the slowest link in the c
 ### What I Believe
 Most of the time, skill is just context plus the specific action to take, delivered the moment you need it.  
 Hand people that, and they act on their own judgment from day one instead of waiting weeks or learning for years. With AI, that is the biggest leverage we have.
+
+One belief I keep coming back to: adoption is not a downstream problem. It is a product and systems problem. When a platform is poorly adopted, it usually means the product has not met users where they are, fit naturally into their workflow, or made the value clear enough at the moment they need it.
 
 ### How I Think
 I start from first principles, always. Not “what’s the best practice” but “what is actually true here.” What worked? What broke? Why?  
