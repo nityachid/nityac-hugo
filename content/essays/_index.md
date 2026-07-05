@@ -1,5 +1,6 @@
 ---
 title: "Essays"
+description: "Essays by Nitya Chidambaram on growth, systems, AI discovery, user adoption, and the operating realities of building."
 date: 2024-01-01T00:00:00Z
 draft: false
 ---

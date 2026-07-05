@@ -1,5 +1,6 @@
 ---
 title: "About"
+description: "Nitya Chidambaram, co-founder of HeyAmos, on why adoption is a product and systems problem — and building across marketplaces, healthtech, fintech, rewards, and AI search."
 date: 2024-01-01T00:00:00Z
 draft: false
 ---

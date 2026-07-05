@@ -1,0 +1,67 @@
+{{- /* Structured data (JSON-LD) for the Stack-themed inner pages.
+       The homepage uses its own template (layouts/index.html) with its own
+       Person schema, so this partial never runs there — no duplication. */ -}}
+
+{{- $siteURL := .Site.BaseURL -}}
+{{- $personID := printf "%s#person" $siteURL -}}
+
+{{- $person := dict
+    "@type" "Person"
+    "@id" $personID
+    "name" "Nitya Chidambaram"
+    "url" $siteURL
+    "jobTitle" "Co-founder, HeyAmos"
+    "description" "Co-founder of HeyAmos, helping marketing and go-to-market teams turn AI visibility into a growth channel. 12 years scaling teams and businesses across 15 markets at Amazon, Practo, and ShopBack."
+    "worksFor" (dict "@type" "Organization" "name" "HeyAmos" "url" "https://www.heyamos.com")
+    "sameAs" (slice "https://www.linkedin.com/in/nitya-chidambaram/")
+    "knowsAbout" (slice "AI search visibility" "Generative engine optimization" "Go-to-market" "Marketing operations" "User adoption" "Scaling teams")
+    "alumniOf" (slice "Amazon" "Practo" "ShopBack")
+-}}
+
+{{- $website := dict
+    "@type" "WebSite"
+    "@id" (printf "%s#website" $siteURL)
+    "url" $siteURL
+    "name" .Site.Title
+    "publisher" (dict "@id" $personID)
+    "inLanguage" "en-US"
+-}}
+
+{{- $graph := slice $person $website -}}
+
+{{- /* Essay pages get BlogPosting, authored by the Person above. */ -}}
+{{- if and .IsPage (in .Site.Params.mainSections .Section) -}}
+    {{- $post := dict
+        "@type" "BlogPosting"
+        "@id" (printf "%s#article" .Permalink)
+        "isPartOf" (dict "@id" (printf "%s#website" $siteURL))
+        "headline" .Title
+        "description" (partialCached "data/description" . .RelPermalink)
+        "url" .Permalink
+        "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+        "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+        "author" (dict "@id" $personID)
+        "publisher" (dict "@id" $personID)
+        "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+    -}}
+    {{- with .Params.tags -}}
+        {{- $post = merge $post (dict "keywords" (delimit . ", ")) -}}
+    {{- end -}}
+    {{- $graph = $graph | append $post -}}
+{{- end -}}
+
+{{- /* The About page is a ProfilePage about the Person. */ -}}
+{{- if eq .RelPermalink "/about/" -}}
+    {{- $profile := dict
+        "@type" "ProfilePage"
+        "@id" (printf "%s#profilepage" .Permalink)
+        "url" .Permalink
+        "name" "About Nitya Chidambaram"
+        "isPartOf" (dict "@id" (printf "%s#website" $siteURL))
+        "mainEntity" (dict "@id" $personID)
+    -}}
+    {{- $graph = $graph | append $profile -}}
+{{- end -}}
+
+{{- $ld := dict "@context" "https://schema.org" "@graph" $graph -}}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>

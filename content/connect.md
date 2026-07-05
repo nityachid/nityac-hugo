@@ -1,5 +1,6 @@
 ---
 title: "Connect"
+description: "Get in touch with Nitya Chidambaram, co-founder of HeyAmos. The best place to reach me is LinkedIn."
 date: 2024-01-01T00:00:00Z
 draft: false
 ---
