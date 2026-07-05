@@ -6,5 +6,6 @@ draft: false
 
 # Connect
 
-Coming soon.
+The best place to reach me is LinkedIn — I'm active there and always happy to talk shop.
 
+- **LinkedIn:** [linkedin.com/in/nitya-chidambaram](https://www.linkedin.com/in/nitya-chidambaram/)
