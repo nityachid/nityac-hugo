@@ -19,13 +19,19 @@
   {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": "{{ .Site.BaseURL }}#person",
     "name": "Nitya Chidambaram",
     "jobTitle": "Co-founder, HeyAmos",
     "description": "Co-founder of HeyAmos, helping marketing and go-to-market teams turn AI visibility into a growth channel. 12 years scaling teams and businesses across 15 markets at Amazon, Practo, and ShopBack.",
     "url": "{{ .Permalink }}",
+    "sameAs": ["https://www.linkedin.com/in/nitya-chidambaram/"],
     "worksFor": {"@type": "Organization", "name": "HeyAmos", "url": "https://www.heyamos.com"},
-    "knowsAbout": ["AI search visibility","Generative engine optimization","Go-to-market","Marketing operations","Scaling teams"],
-    "alumniOf": ["Amazon","Practo","ShopBack"]
+    "knowsAbout": ["AI search visibility","Generative engine optimization","Go-to-market","Marketing operations","User adoption","Scaling teams"],
+    "alumniOf": [
+      {"@type": "Organization", "name": "Amazon"},
+      {"@type": "Organization", "name": "Practo"},
+      {"@type": "Organization", "name": "ShopBack"}
+    ]
   }
   </script>
 
