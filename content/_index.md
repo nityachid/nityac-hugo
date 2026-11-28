@@ -4,8 +4,6 @@ date: 2024-01-01T00:00:00Z
 draft: false
 ---
 
-Founder. Operator. Systems thinker. Curious by default.
-
 I work on the messy challenges that sit between growth, product, GTM, and scale.
 
 Over the last decade, I’ve worked across marketplaces, healthtech, fintech, rewards, and now AI search. My work has usually sat in the middle of ambiguity: new markets, new products, new revenue models, and teams figuring out what to prioritize next.

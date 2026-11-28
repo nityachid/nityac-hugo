@@ -40,7 +40,7 @@ Everything that becomes a page lives in `content/`. File → URL:
 
 | File | Live URL | What it is |
 |---|---|---|
-| `content/_index.md` | `nityac.com/` | **Homepage.** Currently shows the "About" text (What I Do / The Journey / etc.), inside the Stack theme's sidebar layout. |
+| `content/_index.md` | `nityac.com/` | **Homepage body only.** ⚠️ See "Homepage is a custom template" below — this file's markdown renders as a plain paragraph block *underneath* a hardcoded hero, it is NOT the whole page. |
 | `content/essays/_index.md` | `/essays/` | **Essays list page** — auto-lists every essay as cards. |
 | `content/essays/<slug>.md` | `/essays/<slug>/` | **One essay.** e.g. `scaling-without-breaking.md` → `/essays/scaling-without-breaking/` |
 | `content/about.md` | `/about/` | About page (currently "Coming soon"). |
@@ -52,13 +52,52 @@ Everything that becomes a page lives in `content/`. File → URL:
 tells the theme that `content/essays/` is the blog feed. (It used to be called
 `posts` — it was renamed to `essays` so the URL matches the "Essays" nav item.)
 
-### Site chrome (sidebar, menu, footer) lives in `config.toml`, NOT in content:
+### ⚠️ Homepage is a custom template, NOT the default Stack theme layout
+`layouts/index.html` is a **hand-written override** that completely replaces
+the Stack theme's homepage rendering. It is the "Northern Editorial" design
+(terracotta/bone, Libre Caslon serif) — NOT parked, NOT unused, it is what
+actually renders live at `nityac.com/`.
+
+This file **hardcodes the big hero heading and lede directly as literal HTML
+text** (around line 107: `<h1>Founder.<br>Operator.<br>...</h1>` and the
+`.lede` paragraph right after it). Those are plain strings in the template —
+they do **not** read from `config.toml`'s `subtitle`, and they do **not** read
+from `content/_index.md`'s frontmatter.
+
+`content/_index.md`'s markdown body still matters, but only as filler: the
+template drops it in via `{{ .Content }}` on the line `<main class="about">
+{{ .Content }}</main>`, which renders as plain paragraphs *below* the hero
+photo — it has no special styling and is easy to mistake for a stray/orphaned
+line if you're not expecting it.
+
+**The #1 mistake here:** editing the big orange "Operator. Builder. Systems
+thinker."-style headline. If Nitya asks to change that big colored text (the
+hero), **edit `layouts/index.html` directly**, not `content/_index.md` or
+`config.toml`. Editing the wrong file silently succeeds (git commits fine,
+build succeeds, no errors) but produces zero visible change to the actual
+hero — the new text just shows up as a small plain-text line further down the
+page, which looks like a bug but is actually "wrong file, right deploy."
+
+### Site chrome (sidebar, menu, footer) — config.toml vs. the homepage override
+`config.toml`'s `[params.sidebar]` block (`title`, `subtitle`, avatar) is Stack
+theme's normal sidebar config. **On the homepage specifically, it is NOT used**
+because `layouts/index.html` bypasses the sidebar entirely. It likely still
+applies to the `<title>`/meta tags and to any other page that falls back to
+the default Stack theme layout (e.g. if `/about/`, `/work/`, `/connect/` don't
+have their own override) — check whether a given page uses the Stack sidebar
+or also has a custom `layouts/` override before assuming `config.toml` changes
+will be visible there.
 - **Name** ("Nitya Chidambaram") = `title` at top of `config.toml`.
-- **Subtitle** ("Operator. Builder. Systems thinker.") = `[params.sidebar] subtitle`.
+- **Subtitle** = `[params.sidebar] subtitle` — homepage ignores this, see above.
 - **Avatar photo** = `[params.sidebar.avatar] src` → points at `img/profile-thumb.jpg`
   (actual file: `static/img/profile-thumb.jpg`; `static/` is served at the site root).
-- **Nav menu** (Work, Essays, About, Connect) = the `[menu]` block.
-- **Footer text** = `[params.footer] customText`.
+- **Nav menu** (Work, Essays, About, Connect) = the `[menu]` block in config.toml,
+  but the homepage's own nav is ALSO hardcoded separately in `layouts/index.html`
+  (lines ~94-102) — the two can drift out of sync, check both if a nav link
+  needs to change.
+- **Footer text** = `[params.footer] customText` in config.toml, but again the
+  homepage has its own hardcoded `<footer>` in `layouts/index.html` (~line 126)
+  that overrides it.
 
 ## How to do the common things
 
@@ -115,13 +154,25 @@ Watch the deploy: `gh run watch $(gh run list --branch main --limit 1 --json dat
   section. In June 2026 the section was renamed `posts` → `essays`, the sample
   post and a "Coming soon" essays placeholder were removed, and the first real
   essay ("Scaling Without Breaking") was added.
-- **There is a parked alternative design.** A hand-built static HTML redesign
-  (Stitch-based, "Northern Editorial" — terracotta/teal/bone, Libre Caslon +
-  Plus Jakarta Sans) was built but **not** adopted — it's saved in `git stash`
-  (`git stash@{0}`) along with a static-deploy workflow and the migrated files in
-  an `_hugo_old/` move. Nitya may revisit or drop it. The design notes are in
-  `DESIGN.md` at the repo root. **If she asks about "the new design" or "the HTML
-  version," that's what she means** — check `git stash list`.
+- **The "Northern Editorial" redesign IS live on the homepage** — via the
+  `layouts/index.html` override described above, not as a separate static site.
+  There are THREE places this same design shows up, and they are **not kept in
+  sync with each other**:
+  1. `layouts/index.html` — the real, live, deployed homepage.
+  2. `homepage-mock/index.html` — a standalone local prototype file, not part
+     of the Hugo build, not deployed anywhere. Useful for quickly previewing a
+     tweak before touching the real template, but editing it has **zero**
+     effect on nityac.com.
+  3. `git stash` (`git stash@{1}` or similar — check `git stash list`) — an
+     earlier, more complete static-HTML version of the same redesign
+     (`index.html`, an `_hugo_old/` move, a static-deploy workflow), from
+     before it was adapted into the `layouts/index.html` override. Likely
+     superseded/stale now that the design is live via the Hugo override, but
+     check with Nitya before assuming it's safe to drop.
+  Design notes are in `DESIGN.md` at the repo root. **If a design change is
+  requested, confirm which of these three Nitya means before editing** — this
+  ambiguity has caused real confusion (an edit to #2 while she meant #1
+  produced no visible change and took a long debugging detour to catch).
 - Known small loose ends (may still exist): a leftover test file
   `essays/placeholder/index.html`, and a dead `/posts/first-post` link in
   `content/work.md`.
