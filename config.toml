@@ -15,7 +15,7 @@ hasCJKLanguage = false
   mainSections = ['essays']
   
   [params.sidebar]
-    subtitle = 'Co-founder, HeyAmos. Operator. Systems thinker.'
+    subtitle = 'Co-founder, HeyAmos. Operator. Builder. Systems thinker. Writer. Public speaker and debater. Curious by default.'
   
   [params.sidebar.avatar]
     enabled = true
