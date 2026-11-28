@@ -4,7 +4,7 @@ date: 2024-01-01T00:00:00Z
 draft: false
 ---
 
-Co-founder, HeyAmos. Operator. Builder. Systems thinker. Writer. Public speaker and debater. Curious by default.
+Founder. Operator. Systems thinker. Curious by default.
 
 I work on the messy challenges that sit between growth, product, GTM, and scale.
 
