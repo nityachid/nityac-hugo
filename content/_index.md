@@ -4,11 +4,13 @@ date: 2024-01-01T00:00:00Z
 draft: false
 ---
 
-I work on the messy challenges that sit between growth, product, GTM, and scale.
+I’m CEO of HeyAmos. We’re building a strategic copilot to help brands find and capture growth opportunities in AI and agentic commerce. It brings analytics, diagnosis, experimentation, and learning into one continuous loop.
 
-Over the last decade, I’ve worked across marketplaces, healthtech, fintech, rewards, and now AI search. My work has usually sat in the middle of ambiguity: new markets, new products, new revenue models, and teams figuring out what to prioritize next.
+I’ve spent more than 15 years working alongside CEOs to scale businesses. Much of my work has been in the messy space between growth, product, go-to-market, and scale. I have spent time solving complex challenges and identifying the highest leverage opportunities across all the noise.
 
-I care deeply about adoption because a product only matters if it fits into how people actually work.
+I believe agentic systems can work alongside marketing leaders to speed up analysis and get to the root of problems. That gives leaders more time to focus on what people bring best: judgment and taste. My mission is to put that capability in every brand’s hands.
+
+But a product only matters if people actually use it. I care deeply about adoption, which starts with building around how people really work.
 
 ### What I’m Building
 I’m a co-founder & CEO of [HeyAmos](https://www.heyamos.com/), a platform that helps you turn AI visibility into a growth channel.  
