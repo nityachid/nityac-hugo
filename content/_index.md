@@ -13,8 +13,10 @@ Over the last decade, I’ve worked across marketplaces, healthtech, fintech, re
 I care deeply about adoption because a product only matters if it fits into how people actually work.
 
 ### What I’m Building
-I’m a co-founder of [HeyAmos](https://www.heyamos.com), a platform that helps you turn AI visibility into a growth channel.  
+I’m a co-founder & CEO of [HeyAmos](https://www.heyamos.com/), a platform that helps you turn AI visibility into a growth channel.  
 We give marketing and go-to-market teams the analytics and insight to win in AI search, without spending years acquiring the skill first.
+
+I’m a huge believer in agentic and self-improving decision-making. The biggest area a marketer needs to focus on is judgment and taste. I’m on a mission to help scale analytics and continuous insight so marketers can do their best work.
 
 ### The Journey
 Over the last 12 years, I’ve scaled teams, functions and businesses across 15 markets at [Amazon](https://www.amazon.com), [Practo](https://www.practo.com), and [ShopBack](https://www.shopback.sg).  
